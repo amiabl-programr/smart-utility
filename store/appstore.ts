@@ -15,6 +15,12 @@ export interface Note{
     updatedAt: Date;
 }
 
+ 
+export interface ConversionRecord {
+  id: string;
+  label: string; 
+}
+
 interface AppState {
 
     isDarkTheme: boolean;
@@ -29,6 +35,9 @@ interface AppState {
     addNote: (title: string, content: string) => void;
     deleteNote: (id: string) => void;
     updateNote: (id: string, title: string, content: string) => void;
+
+    conversionHistory: ConversionRecord[];
+    addConversionRecord: (label: string) => void;
     
 }
 
@@ -48,6 +57,7 @@ export const useAppStore = create<AppState>((set) => ({
     deleteNote: (id) => set((state) => ({ notes: state.notes.filter((note) => note.id !== id) })),
     updateNote: (id, title, content) => set((state) => ({ notes: state.notes.map((note) => note.id === id ? {...note, title, content, updatedAt: new Date()} : note) })),
 
-   
+    conversionHistory: [],
+    addConversionRecord: (label) => set((state) => ({conversionHistory: [{id: uid(), label}, ...state.conversionHistory]}))
     
 }))
