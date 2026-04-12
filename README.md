@@ -1,50 +1,111 @@
-# Welcome to your Expo app 👋
+# 📱 Productivity App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A clean, minimal productivity app built with **React Native (Expo)** featuring a To-Do list, Notes, and a Unit Converter — with full dark/light mode support.
 
-## Get started
+---
 
-1. Install dependencies
+## ✨ Features
 
-   ```bash
-   npm install
-   ```
+- **To-Do** — Add tasks grouped by Today/Upcoming, check off and delete with a long press
+- **Notes** — Create and edit notes with auto-save and a formatting toolbar
+- **Converter** — Convert Length, Temperature, Weight, and Speed with recent history
+- **Dark / Light Mode** — Toggle from the home screen, powered by Zustand
+- **Quick Actions** — FAB on home screen for instant access to any feature
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 📸 Screenshots
 
-In the output, you'll find options to open the app in a
+> _Add your screenshots here_
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🛠 Tech Stack
 
-## Get a fresh project
+| Tool | Purpose |
+|---|---|
+| [Expo](https://expo.dev) | Framework & build tooling |
+| [Expo Router v4](https://expo.github.io/router) | File-based navigation |
+| [Zustand](https://zustand-demo.pmnd.rs) | Global state management |
+| [@expo/vector-icons](https://icons.expo.fyi) | Ionicons + MaterialCommunityIcons |
+| TypeScript | Type safety throughout |
 
-When you're ready, run:
+---
 
-```bash
-npm run reset-project
+## 📁 Folder Structure
+
+```
+ProductivityApp/
+├── app/                    # Expo Router screens
+│   ├── _layout.tsx         # Root Stack navigator
+│   ├── index.tsx           # Home screen
+│   ├── todo.tsx            # To-Do screen
+│   ├── converter.tsx       # Converter screen
+│   └── notes/
+│       ├── index.tsx       # Notes list
+│       └── edit.tsx        # Note editor
+│
+├── components/
+│   └── ScreenHeader.tsx    # Shared header with back button
+│
+├── src/
+│   ├── hooks/
+│   │   └── useTheme.ts     # Theme hook
+│   ├── store/
+│   │   └── useAppStore.ts  # Zustand store
+│   └── theme/
+│       └── colors.ts       # Dark & light theme tokens
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## 🚀 Getting Started
 
-To learn more about developing your project with Expo, look at the following resources:
+### Prerequisites
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Node.js 18+
+- Expo Go app on your phone **or** an Android/iOS simulator
 
-## Join the community
+### Installation
 
-Join our community of developers creating universal apps.
+```bash
+git clone https://github.com/amiabl-programr/hng14-stage0-smart-utility-app.git
+cd productivity-app
+npm install
+npx expo start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Scan the QR code with Expo Go or press `i` / `a` for a simulator.
+
+---
+
+## 📦 Building
+
+### APK (Android)
+
+```bash
+# Cloud build via EAS (recommended)
+npm install -g eas-cli
+eas login
+eas build -p android --profile preview
+```
+
+```bash
+# Local build (requires Android Studio)
+npx expo prebuild --platform android
+cd android && ./gradlew assembleRelease
+```
+
+### iOS
+
+```bash
+eas build -p ios --profile preview
+```
+
+---
+
+## 🎨 Theming
+
+The app ships with a dark and light theme defined in `src/theme/colors.ts`. The active theme is stored in Zustand and toggled via the sun/moon icon on the home screen. Every screen consumes it through the `useTheme()` hook.
+
+---
