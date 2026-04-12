@@ -21,7 +21,7 @@ export default function HomeScreen() {
   const [quickAddVisible, setQuickAddVisible] = useState(false);
   const { todos, notes, isDarkTheme, toggleTheme } = useAppStore();
 
-  // const todayRemaining = todos.filter((t) => t.dueToday && !t.completed).length;
+  const todayRemaining = todos.filter((t) => t.dueToday && !t.completed).length;
   const savedNotes = notes.length;
 
   const s = styles(c);
@@ -45,7 +45,7 @@ export default function HomeScreen() {
       icon: 'checkmark-done-outline' as const,
       iconLib: 'Ionicons',
       label: 'ToDo',
-      // sub: `${todayRemaining} item${todayRemaining !== 1 ? 's' : ''} remaining`,
+      sub: `${todayRemaining} item${todayRemaining !== 1 ? 's' : ''} remaining`,
       route: '/to-do',
     },
   ];
