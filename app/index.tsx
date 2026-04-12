@@ -46,13 +46,13 @@ export default function HomeScreen() {
       iconLib: 'Ionicons',
       label: 'ToDo',
       // sub: `${todayRemaining} item${todayRemaining !== 1 ? 's' : ''} remaining`,
-      route: '/todo',
+      route: '/to-do',
     },
   ];
 
   const quickActions = [
     { icon: 'create-outline', label: 'New Note', route: '/notes/edit' },
-    { icon: 'add-circle-outline', label: 'New Task', route: '/todo?new=true' },
+    { icon: 'add-circle-outline', label: 'New Task', route: '/to-do?new=true' },
     { icon: 'calculator-outline', label: 'Open Converter', route: '/converter' },
   ];
 
