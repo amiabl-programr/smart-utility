@@ -1,5 +1,4 @@
 export const palette = {
-  // Neutrals
   black: '#0A0A0B',
   dark100: '#111113',
   dark200: '#18181C',
@@ -12,14 +11,25 @@ export const palette = {
   gray100: '#E8E8F0',
   white: '#F4F4FA',
 
-  // Accents
-  accent: '#6C8EF5',      
+  accent: '#6C8EF5',
   accentLight: '#A5B8FF',
   accentDark: '#4A6AE0',
   green: '#4CAF82',
   greenLight: '#7DD4A8',
   red: '#E05C5C',
   amber: '#E0A24A',
+
+  // Task category pastels
+  pinkBg: '#FADADD',
+  pinkFg: '#D64D6A',
+  mintBg: '#D4F0E4',
+  mintFg: '#2E8A5C',
+  lavBg: '#E4DFFB',
+  lavFg: '#6C47D9',
+  cyanBg: '#D4EEF8',
+  cyanFg: '#1A7EA8',
+  amberBg: '#FDF0D5',
+  amberFg: '#C47A1A',
 };
 
 export type Theme = typeof darkTheme;
@@ -39,17 +49,29 @@ export const darkTheme = {
     green: palette.green,
     greenLight: palette.greenLight,
     red: palette.red,
+    amber: palette.amber,
     cardBg: palette.dark300,
     inputBg: palette.dark200,
     placeholder: palette.gray400,
     statusBar: 'light' as const,
+    // task colors stay vivid in dark mode
+    pinkBg: '#3D2028',
+    pinkFg: '#FF8FA3',
+    mintBg: '#1A3028',
+    mintFg: '#7DD4A8',
+    lavBg: '#28243A',
+    lavFg: '#B09EFF',
+    cyanBg: '#1A2C38',
+    cyanFg: '#7ECFEE',
+    amberBg: '#2E2415',
+    amberFg: '#F5C97A',
   },
 };
 
 export const lightTheme: Theme = {
   dark: false,
   colors: {
-    background: '#F0F0F8',
+    background: '#F2F2FA',
     surface: '#FFFFFF',
     surfaceElevated: '#E8E8F4',
     border: '#D4D4E4',
@@ -61,9 +83,20 @@ export const lightTheme: Theme = {
     green: '#2E8A5C',
     greenLight: '#4CAF82',
     red: palette.red,
+    amber: palette.amber,
     cardBg: '#FFFFFF',
     inputBg: '#E8E8F4',
     placeholder: '#9494A8',
     statusBar: 'light',
+    pinkBg: palette.pinkBg,
+    pinkFg: palette.pinkFg,
+    mintBg: palette.mintBg,
+    mintFg: palette.mintFg,
+    lavBg: palette.lavBg,
+    lavFg: palette.lavFg,
+    cyanBg: palette.cyanBg,
+    cyanFg: palette.cyanFg,
+    amberBg: palette.amberBg,
+    amberFg: palette.amberFg,
   },
 };
